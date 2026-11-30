@@ -3,19 +3,19 @@
 # kind 와 desc 는 첫 화면(_pages/about.md)의 시리즈 카드에 쓰인다.
 alfworld:
   label: Series 1
-  title: ALFWorld에서 본 언어와 행동
-  kind: 직접 실험
+  title: Language and Action in ALFWorld
+  kind: Hands-on
   desc: 텍스트 게임을 직접 플레이하고, ReAct · Reflexion을 로컬 LLM으로 돌려 실패 원인을 좁힌 기록
   next: minecraft
 minecraft:
   label: Series 2
-  title: 마인크래프트 에이전트 논문 읽기
-  kind: 논문 읽기
+  title: Reading Minecraft Agent Papers
+  kind: Paper reading
   desc: Voyager · VPT · STEVE-1을 같은 항목으로 정리하고, Skill이 글 · 코드 · 가중치일 때를 비교한 기록
   next: steve1
 steve1:
   label: Series 3
-  title: STEVE-1 직접 돌려 보기
-  kind: 직접 실험
+  title: Running STEVE-1 Hands-On
+  kind: Hands-on
   desc: 공개 가중치로 논문 숫자를 재현하고, 같은 일을 여러 문장으로 시켜 행동이 어떻게 달라지는지 확인한 기록
   prev: minecraft

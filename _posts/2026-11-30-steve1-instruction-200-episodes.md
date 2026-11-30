@@ -1,13 +1,13 @@
 ---
 layout: post
-title: "200판으로 다시 — 지시문 20개를 유형별로 나눠 시켜 보기"
+title: "200 Episodes Later: 20 Instructions Grouped by Type"
 date: 2026-11-30 09:00:00 +0900
 description: 예비 실험의 지시문 분류를 고치고, 나무와 흙 두 과제에서 지시문 20개를 10판씩 돌렸습니다. 예비 실험의 결론 일부가 뒤집혔고, 동사 하나만 바꾼 문장 사이에서 10배 넘는 차이가 나왔습니다.
 tags: minecraft agent steve-1 instruction experiment
 categories: notes
 series: steve1
 series_order: 4
-series_title: "200판으로 다시 돌려 보기"
+series_title: "200 Episodes, 20 Instructions"
 toc:
   sidebar: left
 ---

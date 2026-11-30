@@ -21,7 +21,7 @@ latest_posts:
 
 이 블로그는 논문을 읽고, 코드를 직접 돌리고, 실패한 지점을 기록하는 공부 노트입니다.
 
-## 공부 기록
+## Study Log
 
 {% assign all_series_posts = site.posts | where_exp: "p", "p.series" %}
 시리즈 {{ site.data.series | size }}개, 글 {{ all_series_posts | size }}편입니다. 시리즈 안에서는 번호 순서대로 읽으면 이어집니다.
@@ -32,7 +32,7 @@ latest_posts:
   {% assign info = entry[1] %}
   {% assign posts = site.posts | where: "series", key | sort: "series_order" %}
   <section class="series-card">
-    <p class="series-card-label">{{ info.label }} · {{ info.kind }} · {{ posts | size }}편</p>
+    <p class="series-card-label">{{ info.label }} · {{ info.kind }} · {{ posts | size }} posts</p>
     <h3 class="series-card-title"><a href="{{ posts.first.url | relative_url }}">{{ info.title }}</a></h3>
     <p class="series-card-desc">{{ info.desc }}</p>
     <ol class="series-card-list">
@@ -44,10 +44,10 @@ latest_posts:
 {% endfor %}
 </div>
 
-## 지금 보고 있는 것
+## Current Focus
 
-| 주제                | 지금까지                                                                                   | 다음                                             |
-| ------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------ |
-| Skill의 표현 방식   | 자연어 메모(Reflexion), 실행 코드(Voyager), 신경망 가중치(VPT · STEVE-1)를 비교            | —                                                |
-| 언어–행동 불일치    | ALFWorld에서 지시문의 동사 하나로 성공률 45% → 80%                                         | 다른 환경에서도 같은 틀로 보기                   |
-| STEVE-1 지시문 실험 | 지시문 20개 × 10판. "get dirt" 12.2개 대 "obtain dirt" 1.1개, 단어 순서를 섞어도 같은 행동 | 영상으로 실제 행동 확인, 문장이 바뀌는 벡터 재기 |
+| Topic                           | So far                                                                                     | Next                                             |
+| ------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------ |
+| Skill representations           | 자연어 메모(Reflexion), 실행 코드(Voyager), 신경망 가중치(VPT · STEVE-1)를 비교            | —                                                |
+| Language–action mismatch        | ALFWorld에서 지시문의 동사 하나로 성공률 45% → 80%                                         | 다른 환경에서도 같은 틀로 보기                   |
+| STEVE-1 instruction experiments | 지시문 20개 × 10판. "get dirt" 12.2개 대 "obtain dirt" 1.1개, 단어 순서를 섞어도 같은 행동 | 영상으로 실제 행동 확인, 문장이 바뀌는 벡터 재기 |

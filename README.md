@@ -6,38 +6,38 @@
 
 ## 글 목록
 
-### Series 1 · ALFWorld에서 본 언어와 행동
+### Series 1 · Language and Action in ALFWorld
 
 텍스트 게임을 직접 플레이하고, ReAct · Reflexion을 로컬 LLM으로 돌려 실패 원인을 통제 실험으로 좁힌 기록입니다.
 
-| #   | 글                                                                                                         | 내용                                                               |
-| --- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| 1   | [ALFWorld를 직접 플레이하며 찾은 실패 다섯 가지](https://chajm12.github.io/blog/2026/alfworld-first-play/) | 에이전트를 돌리기 전에 사람이 먼저 풀어 보며 막히는 곳을 기록      |
-| 2   | [ReAct와 Reflexion 논문 정리](https://chajm12.github.io/blog/2026/react-reflexion-papers/)                 | 두 논문을 같은 항목(데이터, 입력과 출력, Skill, 평가)으로 정리     |
-| 3   | [Reflexion을 맥북 로컬 LLM으로 돌려 보기](https://chajm12.github.io/blog/2026/reflexion-local-ollama/)     | Ollama + Qwen2.5-7B로 실행, 15판 0승의 원인을 통제 실험 1–4로 추적 |
-| 4   | [단어 하나가 바꾼 성공률](https://chajm12.github.io/blog/2026/one-word-success-rate/)                      | 지시문의 동사 하나로 45% → 80%, 환경 쪽 변환으로 100% (실험 5–8)   |
+| #   | 글                                                                                                       | 내용                                                               |
+| --- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| 1   | [Playing ALFWorld by Hand: Five Failure Modes](https://chajm12.github.io/blog/2026/alfworld-first-play/) | 에이전트를 돌리기 전에 사람이 먼저 풀어 보며 막히는 곳을 기록      |
+| 2   | [ReAct and Reflexion: Paper Notes](https://chajm12.github.io/blog/2026/react-reflexion-papers/)          | 두 논문을 같은 항목(데이터, 입력과 출력, Skill, 평가)으로 정리     |
+| 3   | [Running Reflexion on a Local LLM](https://chajm12.github.io/blog/2026/reflexion-local-ollama/)          | Ollama + Qwen2.5-7B로 실행, 15판 0승의 원인을 통제 실험 1–4로 추적 |
+| 4   | [One Word Changed the Success Rate](https://chajm12.github.io/blog/2026/one-word-success-rate/)          | 지시문의 동사 하나로 45% → 80%, 환경 쪽 변환으로 100% (실험 5–8)   |
 
-### Series 2 · 마인크래프트 에이전트 논문 읽기
+### Series 2 · Reading Minecraft Agent Papers
 
 Skill이 자연어가 아니라 실행 코드나 신경망 가중치로 표현될 때 무엇이 달라지는지 정리한 기록입니다.
 
-| #   | 글                                                                                                     | 내용                                                            |
-| --- | ------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------- |
-| 1   | [Voyager 논문 정리](https://chajm12.github.io/blog/2026/voyager-code-as-skill/)                        | 성공한 코드를 skill library에 쌓는 에이전트                     |
-| 2   | [VPT 논문 정리](https://chajm12.github.io/blog/2026/vpt-video-pretraining/)                            | 라벨 없는 영상 7만 시간으로 키보드와 마우스를 배우는 모델       |
-| 3   | [STEVE-1 논문 정리](https://chajm12.github.io/blog/2026/steve1-text-to-behavior/)                      | VPT에 지시문을 받는 입력을 붙인 모델, 지시문 표현에 대한 민감도 |
-| 4   | [Skill이 글 · 코드 · 가중치일 때](https://chajm12.github.io/blog/2026/skill-representations-compared/) | 여섯 편 비교와 STEVE-1 지시문 실험 설계                         |
+| #   | 글                                                                                                                  | 내용                                                            |
+| --- | ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| 1   | [Voyager: Storing Successful Code as Skills](https://chajm12.github.io/blog/2026/voyager-code-as-skill/)            | 성공한 코드를 skill library에 쌓는 에이전트                     |
+| 2   | [VPT: Learning Keyboard and Mouse from Unlabeled Video](https://chajm12.github.io/blog/2026/vpt-video-pretraining/) | 라벨 없는 영상 7만 시간으로 키보드와 마우스를 배우는 모델       |
+| 3   | [STEVE-1: Adding an Instruction Input to VPT](https://chajm12.github.io/blog/2026/steve1-text-to-behavior/)         | VPT에 지시문을 받는 입력을 붙인 모델, 지시문 표현에 대한 민감도 |
+| 4   | [Skills as Text, Code, and Weights](https://chajm12.github.io/blog/2026/skill-representations-compared/)            | 여섯 편 비교와 STEVE-1 지시문 실험 설계                         |
 
-### Series 3 · STEVE-1 직접 돌려 보기
+### Series 3 · Running STEVE-1 Hands-On
 
 공개된 STEVE-1 가중치를 실행해 논문 숫자를 재현하고, 지시문 표현을 바꿔 가며 행동이 어떻게 달라지는지 확인한 기록입니다.
 
-| #   | 글                                                                                                          | 내용                                                                    |
-| --- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| 1   | [STEVE-1을 직접 돌려 논문 숫자 재현하기](https://chajm12.github.io/blog/2026/steve1-baseline-reproduction/) | 논문 부록의 평가 설정으로 20판, 흙은 재현되고 나무는 낮게 나옴          |
-| 2   | [STEVE-1 이후 논문 세 편](https://chajm12.github.io/blog/2026/after-steve1-three-papers/)                   | GROOT-2 · ROCKET-1 · CrafText가 본 언어 지시의 한계                     |
-| 3   | [같은 뜻, 다른 문장](https://chajm12.github.io/blog/2026/steve1-instruction-pilot/)                         | 지시문 8개 × 5판의 예비 실험. 부정문이 나무를 캠                        |
-| 4   | [200판으로 다시](https://chajm12.github.io/blog/2026/steve1-instruction-200-episodes/)                      | 지시문 20개 × 10판. 동사 하나에 10배 차이, 단어 순서를 섞어도 같은 행동 |
+| #   | 글                                                                                                         | 내용                                                                    |
+| --- | ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| 1   | [Reproducing the STEVE-1 Paper Numbers](https://chajm12.github.io/blog/2026/steve1-baseline-reproduction/) | 논문 부록의 평가 설정으로 20판, 흙은 재현되고 나무는 낮게 나옴          |
+| 2   | [Three Papers After STEVE-1](https://chajm12.github.io/blog/2026/after-steve1-three-papers/)               | GROOT-2 · ROCKET-1 · CrafText가 본 언어 지시의 한계                     |
+| 3   | [Same Meaning, Different Wording](https://chajm12.github.io/blog/2026/steve1-instruction-pilot/)           | 지시문 8개 × 5판의 예비 실험. 부정문이 나무를 캠                        |
+| 4   | [200 Episodes Later](https://chajm12.github.io/blog/2026/steve1-instruction-200-episodes/)                 | 지시문 20개 × 10판. 동사 하나에 10배 차이, 단어 순서를 섞어도 같은 행동 |
 
 ## 저장소 구조
 

@@ -1,13 +1,13 @@
 ---
 layout: post
-title: "STEVE-1 논문 정리 — VPT에 지시문을 듣는 입력을 달다"
+title: "STEVE-1: Adding an Instruction Input to VPT"
 date: 2026-11-17 18:00:00 +0900
 description: 글 라벨 없이 VPT를 goal-conditioned policy로 fine-tuning한 STEVE-1을 정리하고, 지시문 표현에 따라 성능이 크게 달라지는 한계를 ALFWorld 실험과 나란히 놓았습니다.
 tags: minecraft agent steve-1 vpt mineclip paper
 categories: notes
 series: minecraft
 series_order: 3
-series_title: "STEVE-1 — VPT에 지시문 입력 달기"
+series_title: "STEVE-1: Instructions for VPT"
 toc:
   sidebar: left
 ---

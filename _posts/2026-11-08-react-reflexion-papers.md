@@ -1,13 +1,13 @@
 ---
 layout: post
-title: "ReAct와 Reflexion 논문 정리 — 생각을 쓰게 하고, 실패를 글로 기억하게 하기"
+title: "ReAct and Reflexion: Paper Notes"
 date: 2026-11-08 18:00:00 +0900
 description: ALFWorld 위에서 LLM 에이전트를 만든 두 논문을 같은 틀(데이터, 입력과 출력, SKILL, 평가, 언어적 문제)로 정리했습니다.
 tags: alfworld agent react reflexion llm paper
 categories: notes
 series: alfworld
 series_order: 2
-series_title: "ReAct와 Reflexion 논문 정리"
+series_title: "ReAct and Reflexion: Paper Notes"
 toc:
   sidebar: left
 ---

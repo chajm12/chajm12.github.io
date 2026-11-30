@@ -1,13 +1,13 @@
 ---
 layout: post
-title: "Reflexion을 맥북 로컬 LLM으로 돌려 보기 — 15판 0승, 그런데 마지막 한 줄만 틀렸다"
+title: "Running Reflexion on a Local LLM: 0 Wins in 15 Games, One Line to Blame"
 date: 2026-11-09 18:00:00 +0900
 description: 공식 Reflexion 코드의 LLM 호출부만 Ollama + Qwen2.5-7B로 바꿔 ALFWorld를 돌리고, 실패 원인을 통제 실험 네 개로 좁혔습니다.
 tags: alfworld agent reflexion ollama qwen llm
 categories: notes
 series: alfworld
 series_order: 3
-series_title: "Reflexion을 로컬 LLM으로 돌려 보기"
+series_title: "Running Reflexion on a Local LLM"
 toc:
   sidebar: left
 ---

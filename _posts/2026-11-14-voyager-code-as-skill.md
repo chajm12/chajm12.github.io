@@ -1,13 +1,13 @@
 ---
 layout: post
-title: "Voyager 논문 정리 — 성공한 코드를 Skill로 쌓는 에이전트"
+title: "Voyager: Storing Successful Code as Skills"
 date: 2026-11-14 18:00:00 +0900
 description: GPT-4가 할 일을 스스로 정하고, 코드를 짜고, 검증된 코드를 skill library에 쌓는 Voyager를 ALFWorld 시리즈와 같은 항목으로 정리했습니다.
 tags: minecraft agent voyager llm paper
 categories: notes
 series: minecraft
 series_order: 1
-series_title: "Voyager — 성공한 코드를 Skill로 쌓기"
+series_title: "Voyager: Code as Skills"
 toc:
   sidebar: left
 ---

@@ -1,13 +1,13 @@
 ---
 layout: post
-title: "단어 하나가 바꾼 성공률 — Reflexion 통제 실험 5–8"
+title: "One Word Changed the Success Rate: Controlled Experiments 5–8"
 date: 2026-11-10 09:00:00 +0900
 description: 같은 모델, 같은 20게임에서 태스크 지시문의 동사 하나를 바꾸자 성공률이 45%에서 80%로, 환경 쪽에서 문법을 번역하자 100%가 됐습니다.
 tags: alfworld agent reflexion ollama qwen llm prompt
 categories: notes
 series: alfworld
 series_order: 4
-series_title: "단어 하나가 바꾼 성공률 — 통제 실험 5–8"
+series_title: "One Word Changed the Success Rate"
 toc:
   sidebar: left
 ---

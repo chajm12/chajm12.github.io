@@ -1,13 +1,13 @@
 ---
 layout: post
-title: "STEVE-1 이후 — GROOT-2, ROCKET-1, CrafText가 본 언어 지시의 한계"
+title: "After STEVE-1: GROOT-2, ROCKET-1, and CrafText on the Limits of Language Instructions"
 date: 2026-11-23 09:00:00 +0900
 description: STEVE-1 이후의 마인크래프트 에이전트 연구를 네 갈래로 나누고, 그중 세 편을 읽어 "말로 시키는 것"의 한계를 각각 어떻게 보았는지 정리했습니다.
 tags: minecraft agent groot-2 rocket-1 craftext paper
 categories: notes
 series: steve1
 series_order: 2
-series_title: "STEVE-1 이후 논문 세 편"
+series_title: "Three Papers After STEVE-1"
 toc:
   sidebar: left
 ---

@@ -1,13 +1,13 @@
 ---
 layout: post
-title: "VPT 논문 정리 — 라벨 없는 영상 7만 시간으로 키보드와 마우스를 배우다"
+title: "VPT: Learning Keyboard and Mouse from 70K Hours of Unlabeled Video"
 date: 2026-11-16 18:00:00 +0900
 description: 소량의 라벨 데이터로 IDM을 만들고, 그 IDM이 인터넷 영상에 행동 라벨을 붙여 behavioral foundation model을 학습한 VPT를 정리했습니다.
 tags: minecraft agent vpt imitation-learning paper
 categories: notes
 series: minecraft
 series_order: 2
-series_title: "VPT — 영상으로 조작을 배우기"
+series_title: "VPT: Learning to Act from Video"
 toc:
   sidebar: left
 ---

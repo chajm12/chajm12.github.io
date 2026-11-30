@@ -1,13 +1,13 @@
 ---
 layout: post
-title: "같은 뜻, 다른 문장 — STEVE-1 지시문 바꿔 보기"
+title: "Same Meaning, Different Wording: A STEVE-1 Instruction Pilot"
 date: 2026-11-24 09:00:00 +0900
 description: 나무를 모으라는 지시를 여덟 가지 문장으로 바꿔 STEVE-1에 시켰습니다. 같은 뜻인데 평균 6.0개와 0.4개로 갈렸고, "don't chop trees"는 나무를 캤습니다.
 tags: minecraft agent steve-1 instruction experiment
 categories: notes
 series: steve1
 series_order: 3
-series_title: "지시문 바꿔 보기"
+series_title: "Instruction Pilot: Same Meaning, Different Wording"
 toc:
   sidebar: left
 ---

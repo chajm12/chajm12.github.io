@@ -1,13 +1,13 @@
 ---
 layout: post
-title: "Skill이 글 · 코드 · 가중치일 때 — 여섯 편 비교와 다음 실험"
+title: "Skills as Text, Code, and Weights: Six Papers Compared"
 date: 2026-11-18 09:00:00 +0900
 description: ReAct, Reflexion, Voyager, VPT, STEVE-1을 한 표에 놓고, Skill의 형태가 바뀌어도 남는 언어–행동 불일치를 정리한 뒤 STEVE-1 지시문 실험을 설계했습니다.
 tags: minecraft alfworld agent skill steve-1 paper
 categories: notes
 series: minecraft
 series_order: 4
-series_title: "여섯 편 비교와 다음 실험"
+series_title: "Six Papers Compared"
 toc:
   sidebar: left
 ---

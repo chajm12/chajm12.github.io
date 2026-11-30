@@ -1,13 +1,13 @@
 ---
 layout: post
-title: "ALFWorld를 직접 플레이하며 찾은 실패 다섯 가지"
+title: "Playing ALFWorld by Hand: Five Failure Modes"
 date: 2026-11-05 18:00:00 +0900
 description: LLM 에이전트를 돌리기 전에, 사람이 먼저 텍스트 게임을 풀어 보며 환경이 어디서 막히는지 기록했습니다.
 tags: alfworld agent react reflexion
 categories: notes
 series: alfworld
 series_order: 1
-series_title: "직접 플레이하며 찾은 실패 다섯 가지"
+series_title: "Playing by Hand: Five Failure Modes"
 toc:
   sidebar: left
 ---

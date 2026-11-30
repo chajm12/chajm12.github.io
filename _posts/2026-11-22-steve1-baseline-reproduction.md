@@ -1,13 +1,13 @@
 ---
 layout: post
-title: "STEVE-1을 직접 돌려 논문 숫자 재현하기"
+title: "Reproducing the STEVE-1 Paper Numbers"
 date: 2026-11-22 09:00:00 +0900
 description: 공개된 STEVE-1 가중치를 클라우드 GPU에서 실행하고, 논문 부록의 평가 설정을 그대로 따라 나무와 흙 수집량을 다시 측정했습니다. 흙은 재현됐고 나무는 논문보다 낮게 나왔습니다.
 tags: minecraft agent steve-1 minestudio reproduction
 categories: notes
 series: steve1
 series_order: 1
-series_title: "논문 숫자 재현하기"
+series_title: "Reproducing the Paper Numbers"
 toc:
   sidebar: left
 ---
