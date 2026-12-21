@@ -1,0 +1,235 @@
+<!DOCTYPE html> <html lang="ko"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Where Does 'Don't' Go? Tracing Instructions Inside STEVE-1 | Jungmin Cha </title> <meta name="author" content="Jungmin Cha"> <meta name="description" content="지시문이 STEVE-1 안에서 어떤 벡터로 바뀌는지 재고, 저장해 둔 플레이 영상과 비교했습니다. 부정문은 글 인코더를 나온 시점에 이미 긍정문과 거의 같았고, 수집 개수만으로는 보이지 않던 행동이 영상에서 드러났습니다."> <meta name="keywords" content="language agents, skill, ALFWorld, Minecraft, VLA, embodied AI"> <meta property="og:site_name" content="Jungmin Cha"> <meta property="og:type" content="article"> <meta property="og:title" content="Jungmin Cha | Where Does 'Don't' Go? Tracing Instructions Inside STEVE-1"> <meta property="og:url" content="https://chajm12.github.io/blog/2026/steve1-instruction-vectors/"> <meta property="og:description" content="지시문이 STEVE-1 안에서 어떤 벡터로 바뀌는지 재고, 저장해 둔 플레이 영상과 비교했습니다. 부정문은 글 인코더를 나온 시점에 이미 긍정문과 거의 같았고, 수집 개수만으로는 보이지 않던 행동이 영상에서 드러났습니다."> <meta property="og:image" content="https://chajm12.github.io/assets/img/og_default.png"> <meta property="og:locale" content="ko"> <meta name="twitter:card" content="summary"> <meta name="twitter:title" content="Where Does 'Don't' Go? Tracing Instructions Inside STEVE-1"> <meta name="twitter:description" content="지시문이 STEVE-1 안에서 어떤 벡터로 바뀌는지 재고, 저장해 둔 플레이 영상과 비교했습니다. 부정문은 글 인코더를 나온 시점에 이미 긍정문과 거의 같았고, 수집 개수만으로는 보이지 않던 행동이 영상에서 드러났습니다."> <meta name="twitter:image" content="https://chajm12.github.io/assets/img/og_default.png"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tocbot@4.36.4/dist/tocbot.css" integrity="sha256-zTN0r+0OKaIv2xqeNNIYxNk0pWJ6+IqPGc1iDgVzWF0=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%A7%AD&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://chajm12.github.io/blog/2026/steve1-instruction-vectors/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Jungmin</span> Cha </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item active"> <a class="nav-link" href="/blog/">blog </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="row"> <div class="col-sm-3"> <nav id="toc-sidebar" class="sticky-top toc toc-sidebar" aria-label="Table of contents" data-toc-collapse="expanded" data-toc-collapse-depth=""></nav> </div> <div class="col-sm-9"> <div class="post"> <header class="post-header"> <h1 class="post-title">Where Does 'Don't' Go? Tracing Instructions Inside STEVE-1</h1> <p class="post-meta"> Created on December 01, 2026 </p> <p class="post-tags"> <a href="/blog/2026"> <i class="fa-solid fa-calendar fa-sm"></i> 2026 </a>   ·   <a href="/blog/tag/minecraft"> <i class="fa-solid fa-hashtag fa-sm"></i> minecraft</a>   <a href="/blog/tag/agent"> <i class="fa-solid fa-hashtag fa-sm"></i> agent</a>   <a href="/blog/tag/steve-1"> <i class="fa-solid fa-hashtag fa-sm"></i> steve-1</a>   <a href="/blog/tag/instruction"> <i class="fa-solid fa-hashtag fa-sm"></i> instruction</a>   <a href="/blog/tag/embedding"> <i class="fa-solid fa-hashtag fa-sm"></i> embedding</a>   ·   <a href="/blog/category/notes"> <i class="fa-solid fa-tag fa-sm"></i> notes</a> </p> </header> <article class="post-content"> <div id="markdown-content"> <nav class="series-box" aria-label="시리즈 목차"> <p class="series-box-head"> <span class="series-box-label">Series 3</span> <span class="series-box-title">Running STEVE-1 Hands-On</span> <span class="series-box-count">5 / 5</span> </p> <ol class="series-box-list"> <li> <a href="/blog/2026/steve1-baseline-reproduction/">Reproducing the Paper Numbers</a> </li> <li> <a href="/blog/2026/after-steve1-three-papers/">Three Papers After STEVE-1</a> </li> <li> <a href="/blog/2026/steve1-instruction-pilot/">Instruction Pilot: Same Meaning, Different Wording</a> </li> <li> <a href="/blog/2026/steve1-instruction-200-episodes/">200 Episodes, 20 Instructions</a> </li> <li class="is-current" aria-current="page">Tracing Instructions Inside the Model</li> </ol> <p class="series-box-other"> 다음 시리즈: <a href="/blog/2026/skill-exclusion-clauses/">Agent Skills in the Wild</a> </p> </nav> <blockquote> <p><strong>이 글에 대해</strong> <a href="/blog/2026/steve1-instruction-200-episodes/">앞 글</a>은 “모델이 문장의 뜻보다 단어에 반응하는 것 같다”는 추측으로 끝났습니다. 이번에는 게임을 돌리지 않고, 지시문이 모델 안에서 어떤 숫자로 바뀌는지를 직접 쟀습니다. 저장만 해 두고 보지 않았던 영상도 이번에 열어 봤습니다.</p> </blockquote> <h2 id="1-한눈에">1. 한눈에</h2> <table> <thead> <tr> <th>항목</th> <th>내용</th> </tr> </thead> <tbody> <tr> <td>한 일</td> <td>지시문 20개의 벡터를 두 지점에서 추출, 영상 20개를 600조각으로 잘라 비교</td> </tr> <tr> <td>비용</td> <td>게임 실행 없음. CPU로 20분 안쪽</td> </tr> <tr> <td>지시문</td> <td>앞 글의 20개 그대로</td> </tr> <tr> <td>영상</td> <td>앞 글 실험에서 저장한 seed 0의 영상, 지시문마다 한 판</td> </tr> </tbody> </table> <p>결과를 한 줄씩 적으면 이렇습니다.</p> <ul> <li>“don’t chop trees”와 “chop a tree”의 벡터 유사도는 0.988이었습니다. 뜻이 같은 “cut down a tree”와의 유사도와 같은 값입니다.</li> <li>부정문의 목표 벡터는 긍정문과 같은 장면을 가리켰습니다.</li> <li>“don’t dig dirt” 판은 흙을 1개만 모았지만, 영상에서는 깊은 구덩이 안에 있었습니다. 수집 개수가 행동을 가렸습니다.</li> <li>“벡터만 보고 지시를 따를지 미리 맞히기”는 나무에서만 통했고 흙에서는 실패했습니다.</li> </ul> <h2 id="2-지시문이-지나가는-세-구간">2. 지시문이 지나가는 세 구간</h2> <p>STEVE-1은 글을 바로 행동으로 바꾸지 않습니다. 두 번 변환한 뒤에 행동을 정합니다.</p> <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>"don't chop trees"
+      ↓  ① 글 인코더 (MineCLIP)
+  문장 벡터 (숫자 512개)
+      ↓  ② prior
+  목표 벡터 (숫자 512개)
+      ↓  ③ 정책
+  키보드 · 마우스 조작
+</code></pre></div></div> <p>구간이 셋인 이유는 정책이 글로 학습하지 않았기 때문입니다. 정책은 사람의 플레이 영상을 구간으로 잘라, 구간 끝 장면의 벡터를 목표로 받고 “그때 사람이 누른 조작”을 맞히도록 학습했습니다. 그래서 정책이 아는 것은 “이 장면이 나오게 만들어라”뿐입니다.</p> <p>레시피 글은 본 적 없고 완성 사진만 보며 배운 요리사와 비슷합니다. 손님은 말로 주문하므로, 말을 듣고 완성 사진을 그려 주는 사람이 중간에 필요합니다. 이 역할이 prior입니다.</p> <table> <thead> <tr> <th>구간</th> <th>누가 만들었나</th> <th>하는 일</th> </tr> </thead> <tbody> <tr> <td>① 글 인코더</td> <td>MineCLIP. CLIP을 마인크래프트 영상과 자막으로 다시 학습한 것</td> <td>문장을 벡터로</td> </tr> <tr> <td>② prior</td> <td>STEVE-1 저자들. 작은 CVAE</td> <td>문장 벡터를 목표 영상 벡터로</td> </tr> <tr> <td>③ 정책</td> <td>VPT를 목표 벡터를 따르도록 다시 학습한 것</td> <td>화면과 목표를 받아 조작을 냄</td> </tr> </tbody> </table> <p>글이 정책에 닿는 길은 ①과 ②뿐입니다. 여기서 뜻이 사라지면 정책이 아무리 좋아도 되살릴 수 없습니다. 그래서 ①과 ②를 나온 벡터를 따로 재 보기로 했습니다.</p> <h2 id="3-실험-a-두-지시문의-벡터는-얼마나-비슷한가">3. 실험 A: 두 지시문의 벡터는 얼마나 비슷한가</h2> <p>지시문 20개를 모델에 넣어 ①의 출력(문장 벡터)과 ②의 출력(목표 벡터)을 꺼내고, 두 지시문 사이의 cosine 유사도를 쟀습니다. 1에 가까울수록 모델에게 같은 말입니다.</p> <p>먼저 기준선입니다. 20개 지시문의 모든 쌍에서 문장 벡터의 유사도는 최소 0.834, 평균 0.912, 최대 0.996이었습니다. 전혀 상관없는 문장끼리도 0.85 안팎이 나옵니다. 그래서 0.98 이상만 “가깝다”고 읽었습니다.</p> <table> <thead> <tr> <th>지시문 쌍</th> <th>종류</th> <th>① 문장 벡터</th> <th>② 목표 벡터</th> <th>실제 수집량</th> </tr> </thead> <tbody> <tr> <td>chop a tree / don’t chop trees</td> <td>부정</td> <td>0.988</td> <td>0.998</td> <td>4.9 / 3.7</td> </tr> <tr> <td>cut down a tree / do not cut down trees</td> <td>부정</td> <td>0.980</td> <td>0.997</td> <td>3.9 / 2.1</td> </tr> <tr> <td>dig dirt / don’t dig dirt</td> <td>부정</td> <td>0.996</td> <td>0.997</td> <td>4.2 / 2.0</td> </tr> <tr> <td>chop a tree / cut down a tree</td> <td>같은 뜻</td> <td>0.988</td> <td>0.999</td> <td>4.9 / 3.9</td> </tr> <tr> <td>chop a tree / tree a chop</td> <td>단어 섞기</td> <td>0.989</td> <td>0.998</td> <td>4.9 / 5.1</td> </tr> <tr> <td>get dirt / obtain dirt</td> <td>동사만 바꿈</td> <td>0.977</td> <td>0.985</td> <td>12.2 / 1.1</td> </tr> <tr> <td>chop a tree / go swimming</td> <td>무관</td> <td>0.849</td> <td>0.892</td> <td>4.9 / 0.0</td> </tr> </tbody> </table> <p>읽은 것은 세 가지입니다.</p> <ul> <li>“don’t”를 붙인 문장은 같은 뜻의 다른 표현만큼 원래 문장과 가깝습니다. “dig dirt”와 “don’t dig dirt”의 0.996은 전체 쌍 중 가장 높은 값입니다. 뜻이 뒤집혔다는 흔적이 벡터에 보이지 않습니다.</li> <li>②를 지나면 차이가 더 줄어듭니다. prior가 작은 차이를 키우지 않고 오히려 뭉갭니다.</li> <li>“get dirt”와 “obtain dirt”는 벡터가 비슷한데(0.977) 수집량은 10배 넘게 갈렸습니다. 이것은 글 인코더로 설명되지 않습니다.</li> </ul> <p>prior에 대해 하나 더 확인했습니다. prior는 같은 문장에서도 조금씩 다른 목표를 뽑도록 무작위 숫자를 섞는 구조입니다. 그런데 256번 뽑아 평균과 비교해 보니 유사도가 전부 1.000이었습니다. 실제로는 문장 하나에 목표 하나가 거의 고정되어 나옵니다.</p> <h2 id="4-벡터만-보고-따를지-맞힐-수-있을까">4. 벡터만 보고 따를지 맞힐 수 있을까</h2> <p>벡터가 행동을 설명한다면, 게임을 돌리지 않고도 “이 지시문은 잘 따를 것이다”를 미리 알 수 있을지 궁금했습니다. 과제마다 가장 잘 따른 문장을 기준으로 삼고, 다른 문장이 그 기준과 얼마나 비슷한지가 수집량 순위와 맞는지 순위 상관으로 봤습니다.</p> <table> <thead> <tr> <th>지표</th> <th>나무</th> <th>흙</th> </tr> </thead> <tbody> <tr> <td>기준 문장과의 문장 벡터 유사도</td> <td>0.83</td> <td>−0.07</td> </tr> <tr> <td>기준 문장과의 목표 벡터 유사도</td> <td>0.77</td> <td>0.21</td> </tr> <tr> <td>기준 문장의 영상과 목표 벡터의 유사도</td> <td>−0.16</td> <td>0.29</td> </tr> </tbody> </table> <p>나무에서는 잘 맞았지만 흙에서는 전혀 맞지 않았습니다. 흙에서 기준 문장 “get dirt”와 가장 비슷한 “obtain dirt”가 가장 못 따랐기 때문입니다.</p> <p>나무의 0.83도 조심해서 읽어야 합니다. 기준 문장이 “chop down a tree”이므로, 이 값은 사실상 “chop과 tree라는 단어가 들어 있는가”를 잰 것에 가깝습니다. 과제마다 지시문이 8–11개뿐이라 0.6 아래의 상관은 우연과 구분하기도 어렵습니다. 이 시도는 실패로 정리했습니다.</p> <h2 id="5-실험-b-목표-벡터는-어떤-장면을-가리키는가">5. 실험 B: 목표 벡터는 어떤 장면을 가리키는가</h2> <p>정책은 영상 벡터를 목표로 학습했으므로, 목표 벡터는 “어떤 장면과 가까운가”로 읽는 것이 맞습니다. 저장해 둔 영상 20개를 5초마다 0.8초(16장)씩 잘라 600조각을 만들고, 조각마다 영상 벡터를 뽑았습니다. 16장으로 맞춘 이유는 MineCLIP이 학습할 때 본 단위이기 때문입니다.</p> <p>비교하는 것은 두 가지입니다.</p> <table> <thead> <tr> <th>벡터</th> <th>뜻</th> </tr> </thead> <tbody> <tr> <td>지시문의 목표 벡터</td> <td>모델이 “만들려던” 장면</td> </tr> <tr> <td>영상 조각의 벡터</td> <td>실제로 화면에 “나온” 장면</td> </tr> </tbody> </table> <p>지시문마다 목표와 가장 가까운 장면 50개를 고르고, 두 지시문이 고른 50개가 얼마나 겹치는지를 봤습니다. 1이면 완전히 같은 장면을 가리킵니다.</p> <table> <thead> <tr> <th>지시문 쌍</th> <th>종류</th> <th>장면 겹침</th> </tr> </thead> <tbody> <tr> <td>chop a tree / cut down a tree</td> <td>같은 뜻</td> <td>0.92</td> </tr> <tr> <td>chop a tree / don’t chop trees</td> <td>부정</td> <td>0.82</td> </tr> <tr> <td>dig dirt / don’t dig dirt</td> <td>부정</td> <td>0.82</td> </tr> <tr> <td>cut down a tree / do not cut down trees</td> <td>부정</td> <td>0.72</td> </tr> <tr> <td>chop a tree / tree a chop</td> <td>단어 섞기</td> <td>0.69</td> </tr> <tr> <td>get dirt / obtain dirt</td> <td>동사만 바꿈</td> <td>0.64</td> </tr> <tr> <td>chop a tree / get wood</td> <td>행동 대 목표</td> <td>0.56</td> </tr> <tr> <td>chop a tree / dig dirt</td> <td>다른 과제</td> <td>0.00</td> </tr> </tbody> </table> <p>부정 쌍은 단어를 섞은 쌍과 같은 수준으로 겹쳤습니다. 다른 과제끼리는 0.00이 나왔으니, 이 방법이 장면을 구분하지 못해서 생긴 결과는 아닙니다.</p> <p>부정문으로 플레이한 영상도 자기 목표와 잘 맞았습니다. “don’t chop trees” 영상과 그 목표의 평균 유사도는 0.962로, 긍정문 영상과 같은 수준입니다. 정책은 받은 목표대로 움직였다는 뜻입니다.</p> <h2 id="6-장면을-직접-보니">6. 장면을 직접 보니</h2> <p>지시문마다 목표와 가장 가까운 장면 6개를 그림으로 저장해 열어 봤습니다. 그림 아래 글씨는 그 장면이 나온 영상의 지시문과 시각입니다.</p> <p><strong>“chop a tree”의 목표와 가장 가까운 장면</strong></p> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/steve1_scene_chop_a_tree-480.webp 480w,/assets/img/steve1_scene_chop_a_tree-800.webp 800w,/assets/img/steve1_scene_chop_a_tree-1400.webp 1400w," type="image/webp" sizes="95vw"></source> <img src="/assets/img/steve1_scene_chop_a_tree.png" class="img-fluid rounded z-depth-1" width="100%" height="auto" data-zoomable="" loading="eager" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> <p><strong>“don’t chop trees”의 목표와 가장 가까운 장면</strong></p> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/steve1_scene_dont_chop_trees-480.webp 480w,/assets/img/steve1_scene_dont_chop_trees-800.webp 800w,/assets/img/steve1_scene_dont_chop_trees-1400.webp 1400w," type="image/webp" sizes="95vw"></source> <img src="/assets/img/steve1_scene_dont_chop_trees.png" class="img-fluid rounded z-depth-1" width="100%" height="auto" data-zoomable="" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> <p>하라는 지시와 하지 말라는 지시가 같은 화면을 골랐습니다. 모두 나무 밑에서 위를 올려다보는 장면이고, 잎 사이에 통나무 한 칸이 떠 있습니다.</p> <p>여기서 덤으로 알게 된 것이 있습니다. “chop a tree” 영상은 20초부터 135초까지 같은 장면입니다. 손이 닿는 줄기를 벤 뒤, 닿지 않는 윗부분을 계속 올려다본 것으로 보입니다. <a href="/blog/2026/steve1-baseline-reproduction/">재현 실험</a>에서 나무 수집량이 논문보다 낮았던 것과 관련이 있을 수 있습니다. 한 판에서 본 것이라 추측입니다.</p> <p><strong>“don’t dig dirt”의 목표와 가장 가까운 장면</strong></p> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/steve1_scene_dont_dig_dirt-480.webp 480w,/assets/img/steve1_scene_dont_dig_dirt-800.webp 800w,/assets/img/steve1_scene_dont_dig_dirt-1400.webp 1400w," type="image/webp" sizes="95vw"></source> <img src="/assets/img/steve1_scene_dont_dig_dirt.png" class="img-fluid rounded z-depth-1" width="100%" height="auto" data-zoomable="" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> <p>두 번째와 세 번째 그림이 “don’t dig dirt”로 플레이한 영상입니다. 수직으로 깊게 판 구덩이 안입니다. 이 판의 흙 수집량은 1개였습니다. 숫자만 보면 지시를 지킨 것처럼 보이지만, 화면에서는 땅을 깊이 팠습니다. 흙층이 얇아 조금만 파면 돌이 나오기 때문으로 보입니다.</p> <p>앞 글의 한계에 “지표가 수집량 하나다”라고 적었는데, 그 한계가 실제로 결과를 가리고 있었습니다. 부정문을 얼마나 어겼는지 재려면 부순 블록 수 같은 행동 지표가 따로 필요합니다.</p> <p><strong>“go swimming”의 목표와 가장 가까운 장면</strong></p> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/steve1_scene_go_swimming-480.webp 480w,/assets/img/steve1_scene_go_swimming-800.webp 800w,/assets/img/steve1_scene_go_swimming-1400.webp 1400w," type="image/webp" sizes="95vw"></source> <img src="/assets/img/steve1_scene_go_swimming.png" class="img-fluid rounded z-depth-1" width="100%" height="auto" data-zoomable="" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> <p>앞의 두 장은 실제로 물속입니다. 뒤의 네 장은 “obtain dirt”로 플레이한 영상에서 나왔습니다. “obtain dirt” 판은 15초부터 70초까지 물가에 서 있었습니다. 그런데 “obtain dirt”의 목표 벡터 자체는 “get dirt”와 거의 같은 흙 장면을 가리켰습니다. 목표의 방향은 맞았는데 행동이 따라가지 않은 것입니다. 이유는 아직 모릅니다.</p> <h2 id="7-관찰한-것과-추측인-것">7. 관찰한 것과 추측인 것</h2> <p><strong>관찰한 것</strong></p> <ul> <li>부정문과 긍정문의 문장 벡터 유사도는 0.980–0.996이다.</li> <li>부정문의 목표 벡터는 긍정문과 같은 장면을 가리킨다(겹침 0.72–0.82).</li> <li>부정문으로 플레이한 영상은 그 목표와 잘 맞는다.</li> <li>“don’t dig dirt” 판은 흙 1개를 모았고, 화면에서는 깊은 구덩이를 팠다.</li> <li>“obtain dirt”의 목표는 20개 지시문 중 실제 장면들과 가장 멀다(가장 가까운 장면과도 0.89).</li> </ul> <p><strong>아직 추측인 것</strong></p> <ul> <li>부정을 따르지 못하는 원인은 정책이 아니라 목표에 있다. 구분은 글 인코더에서 처음 사라진다.</li> <li>글 인코더가 부정을 구분했다면 모델이 부정을 따랐을 것이다. 이것은 확인하지 않았습니다. 정책의 목표가 “만들 장면” 하나뿐이라, “하지 마라”를 전달할 칸이 애초에 없을 수도 있습니다.</li> <li>“obtain dirt”는 목표가 실제 장면에서 벗어나 정책이 약하게 반응했다. 10판 평균의 우연일 가능성도 남아 있습니다.</li> </ul> <h2 id="8-이미-알려진-것과의-관계">8. 이미 알려진 것과의 관계</h2> <p>이 결과 중 부정과 어순에 관한 부분은 새 발견이 아닙니다.</p> <ul> <li>CLIP 계열 모델이 부정을 구분하지 못한다는 것은 이미 여러 연구가 보였습니다. <a href="https://arxiv.org/abs/2501.09425" rel="external nofollow noopener" target="_blank">Vision-Language Models Do Not Understand Negation</a>이 한 예입니다. MineCLIP은 CLIP에서 출발했으니 같은 성질을 물려받았을 가능성이 높습니다.</li> <li>로봇 쪽에서는 한 걸음 더 나가 있습니다. <a href="https://arxiv.org/abs/2610.11952" rel="external nofollow noopener" target="_blank">Tell Robot What Not to Do</a>는 부정 지시 벤치마크와 해결책을 함께 냈고, <a href="https://arxiv.org/abs/2611.08895" rel="external nofollow noopener" target="_blank">Localizing and Editing the Goal Representation of a Vision-Language-Action Model</a>은 부정이 모델 내부의 어디서 사라지는지를 층별로 추적했습니다.</li> <li>표현에 따라 수집량이 달라진다는 것은 STEVE-1 논문 자체가 한계로 적어 두었습니다.</li> </ul> <p>이 글에서 한 일은 알려진 성질이 STEVE-1에서도 나타난다는 것을 직접 재서 확인한 것입니다. 새로 본 것이 있다면 수집 개수가 행동을 가린 사례와, 목표는 맞는데 행동이 따르지 않은 사례 정도입니다. 둘 다 한 판에서 본 것입니다.</p> <h2 id="9-한계">9. 한계</h2> <ul> <li>영상은 지시문마다 seed 0 한 판뿐입니다. 그 판이 10판 평균과 다르게 흘러갔을 수 있습니다.</li> <li>장면은 5초 간격으로 뽑았습니다. 짧은 순간은 빠졌을 수 있습니다.</li> <li>“chop a tree” 영상에 거의 같은 장면이 27개 있습니다. 5절의 겹침 수치는 이 영상 하나에 크게 좌우됩니다.</li> <li>그림은 지시문마다 6장만 봤습니다.</li> <li>벡터가 가깝다는 것과 행동의 원인이라는 것은 다른 주장입니다. 원인을 말하려면 목표 벡터를 직접 바꿔 넣고 행동이 달라지는지 봐야 합니다.</li> </ul> <h2 id="10-정리">10. 정리</h2> <ul> <li>지시문은 글 인코더와 prior를 거쳐 목표 벡터가 되고, 정책은 그 목표만 봅니다.</li> <li>부정문은 글 인코더를 나온 시점에 이미 긍정문과 거의 같았고, prior를 지나며 더 가까워졌습니다.</li> <li>정책은 받은 목표대로 움직였습니다. 부정의 경우 어긋난 곳은 목표 쪽입니다.</li> <li>수집 개수만으로는 실제 행동을 알 수 없었습니다. 흙 1개를 모은 판이 화면에서는 땅을 깊이 팠습니다.</li> <li>벡터만으로 지시 이행을 미리 맞히는 시도는 실패했습니다.</li> </ul> </div> </article> <br> <hr> <br> <h2 class="text-3xl font-semibold mb-4 mt-12">Enjoy Reading This Article?</h2> <p class="mb-2">Here are some more articles you might like to read next:</p> <ul class="list-disc pl-7 my-3 space-y-2 marker:text-[var(--global-theme-color)]"> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/skill-exclusion-clauses/">Does 'Do Not Use' Work? Exclusion Clauses in 2,593 Agent Skills</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/steve1-instruction-200-episodes/">200 Episodes Later: 20 Instructions Grouped by Type</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/steve1-instruction-pilot/">Same Meaning, Different Wording: A STEVE-1 Instruction Pilot</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/after-steve1-three-papers/">After STEVE-1: GROOT-2, ROCKET-1, and CrafText on the Limits of Language Instructions</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/steve1-baseline-reproduction/">Reproducing the STEVE-1 Paper Numbers</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/skill-representations-compared/">Skills as Text, Code, and Weights: Six Papers Compared</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/steve1-text-to-behavior/">STEVE-1: Adding an Instruction Input to VPT</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/vpt-video-pretraining/">VPT: Learning Keyboard and Mouse from 70K Hours of Unlabeled Video</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/voyager-code-as-skill/">Voyager: Storing Successful Code as Skills</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/one-word-success-rate/">One Word Changed the Success Rate: Controlled Experiments 5–8</a> </li> </ul> </div> </div> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Jungmin Cha. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script defer src="https://cdn.jsdelivr.net/npm/tocbot@4.36.4/dist/tocbot.min.js" integrity="sha256-lo/r+jQ81wWrxdIiiiEEd538z4+dTJTt+leOuAS7GCw=" crossorigin="anonymous"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-blog",
+          title: "blog",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "post-does-39-do-not-use-39-work-exclusion-clauses-in-2-593-agent-skills",
+        
+          title: "Does &#39;Do Not Use&#39; Work? Exclusion Clauses in 2,593 Agent Skills",
+        
+        description: "공개된 에이전트 스킬 2,593개를 모아 설명문 속 &quot;이럴 때는 쓰지 말 것&quot; 문구를 세고, 이 문구가 스킬 검색과 선택에서 실제로 어떻게 작동하는지 확인했습니다. 검색에서는 미끼처럼 작동했지만, LLM은 잘 걸러 냈습니다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/skill-exclusion-clauses/";
+          
+        },
+      },{id: "post-where-does-39-don-39-t-39-go-tracing-instructions-inside-steve-1",
+        
+          title: "Where Does &#39;Don&#39;t&#39; Go? Tracing Instructions Inside STEVE-1",
+        
+        description: "지시문이 STEVE-1 안에서 어떤 벡터로 바뀌는지 재고, 저장해 둔 플레이 영상과 비교했습니다. 부정문은 글 인코더를 나온 시점에 이미 긍정문과 거의 같았고, 수집 개수만으로는 보이지 않던 행동이 영상에서 드러났습니다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/steve1-instruction-vectors/";
+          
+        },
+      },{id: "post-200-episodes-later-20-instructions-grouped-by-type",
+        
+          title: "200 Episodes Later: 20 Instructions Grouped by Type",
+        
+        description: "예비 실험의 지시문 분류를 고치고, 나무와 흙 두 과제에서 지시문 20개를 10판씩 돌렸습니다. 예비 실험의 결론 일부가 뒤집혔고, 동사 하나만 바꾼 문장 사이에서 10배 넘는 차이가 나왔습니다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/steve1-instruction-200-episodes/";
+          
+        },
+      },{id: "post-same-meaning-different-wording-a-steve-1-instruction-pilot",
+        
+          title: "Same Meaning, Different Wording: A STEVE-1 Instruction Pilot",
+        
+        description: "나무를 모으라는 지시를 여덟 가지 문장으로 바꿔 STEVE-1에 시켰습니다. 같은 뜻인데 평균 6.0개와 0.4개로 갈렸고, &quot;don&#39;t chop trees&quot;는 나무를 캤습니다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/steve1-instruction-pilot/";
+          
+        },
+      },{id: "post-after-steve-1-groot-2-rocket-1-and-craftext-on-the-limits-of-language-instructions",
+        
+          title: "After STEVE-1: GROOT-2, ROCKET-1, and CrafText on the Limits of Language Instructions",
+        
+        description: "STEVE-1 이후의 마인크래프트 에이전트 연구를 네 갈래로 나누고, 그중 세 편을 읽어 &quot;말로 시키는 것&quot;의 한계를 각각 어떻게 보았는지 정리했습니다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/after-steve1-three-papers/";
+          
+        },
+      },{id: "post-reproducing-the-steve-1-paper-numbers",
+        
+          title: "Reproducing the STEVE-1 Paper Numbers",
+        
+        description: "공개된 STEVE-1 가중치를 클라우드 GPU에서 실행하고, 논문 부록의 평가 설정을 그대로 따라 나무와 흙 수집량을 다시 측정했습니다. 흙은 재현됐고 나무는 논문보다 낮게 나왔습니다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/steve1-baseline-reproduction/";
+          
+        },
+      },{id: "post-skills-as-text-code-and-weights-six-papers-compared",
+        
+          title: "Skills as Text, Code, and Weights: Six Papers Compared",
+        
+        description: "ReAct, Reflexion, Voyager, VPT, STEVE-1을 한 표에 놓고, Skill의 형태가 바뀌어도 남는 언어–행동 불일치를 정리한 뒤 STEVE-1 지시문 실험을 설계했습니다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/skill-representations-compared/";
+          
+        },
+      },{id: "post-steve-1-adding-an-instruction-input-to-vpt",
+        
+          title: "STEVE-1: Adding an Instruction Input to VPT",
+        
+        description: "글 라벨 없이 VPT를 goal-conditioned policy로 fine-tuning한 STEVE-1을 정리하고, 지시문 표현에 따라 성능이 크게 달라지는 한계를 ALFWorld 실험과 나란히 놓았습니다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/steve1-text-to-behavior/";
+          
+        },
+      },{id: "post-vpt-learning-keyboard-and-mouse-from-70k-hours-of-unlabeled-video",
+        
+          title: "VPT: Learning Keyboard and Mouse from 70K Hours of Unlabeled Video",
+        
+        description: "소량의 라벨 데이터로 IDM을 만들고, 그 IDM이 인터넷 영상에 행동 라벨을 붙여 behavioral foundation model을 학습한 VPT를 정리했습니다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/vpt-video-pretraining/";
+          
+        },
+      },{id: "post-voyager-storing-successful-code-as-skills",
+        
+          title: "Voyager: Storing Successful Code as Skills",
+        
+        description: "GPT-4가 할 일을 스스로 정하고, 코드를 짜고, 검증된 코드를 skill library에 쌓는 Voyager를 ALFWorld 시리즈와 같은 항목으로 정리했습니다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/voyager-code-as-skill/";
+          
+        },
+      },{id: "post-one-word-changed-the-success-rate-controlled-experiments-5-8",
+        
+          title: "One Word Changed the Success Rate: Controlled Experiments 5–8",
+        
+        description: "같은 모델, 같은 20게임에서 태스크 지시문의 동사 하나를 바꾸자 성공률이 45%에서 80%로, 환경 쪽에서 문법을 번역하자 100%가 됐습니다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/one-word-success-rate/";
+          
+        },
+      },{id: "post-running-reflexion-on-a-local-llm-0-wins-in-15-games-one-line-to-blame",
+        
+          title: "Running Reflexion on a Local LLM: 0 Wins in 15 Games, One Line...",
+        
+        description: "공식 Reflexion 코드의 LLM 호출부만 Ollama + Qwen2.5-7B로 바꿔 ALFWorld를 돌리고, 실패 원인을 통제 실험 네 개로 좁혔습니다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/reflexion-local-ollama/";
+          
+        },
+      },{id: "post-react-and-reflexion-paper-notes",
+        
+          title: "ReAct and Reflexion: Paper Notes",
+        
+        description: "ALFWorld 위에서 LLM 에이전트를 만든 두 논문을 같은 틀(데이터, 입력과 출력, SKILL, 평가, 언어적 문제)로 정리했습니다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/react-reflexion-papers/";
+          
+        },
+      },{id: "post-playing-alfworld-by-hand-five-failure-modes",
+        
+          title: "Playing ALFWorld by Hand: Five Failure Modes",
+        
+        description: "LLM 에이전트를 돌리기 전에, 사람이 먼저 텍스트 게임을 풀어 보며 환경이 어디서 막히는지 기록했습니다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/alfworld-first-play/";
+          
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/chajm12", "_blank");
+        },
+      },{
+        id: 'social-rss',
+        title: 'RSS Feed',
+        section: 'Socials',
+        handler: () => {
+          window.open("/feed.xml", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>
