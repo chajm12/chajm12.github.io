@@ -17,5 +17,11 @@ steve1:
   label: Series 3
   title: Running STEVE-1 Hands-On
   kind: Hands-on
-  desc: 공개 가중치로 논문 숫자를 재현하고, 같은 일을 여러 문장으로 시켜 행동이 어떻게 달라지는지 확인한 기록
-  prev: minecraft
+  desc: 공개 가중치로 논문 숫자를 재현하고, 같은 일을 여러 문장으로 시켜 행동이 어떻게 달라지는지, 그 문장이 모델 안에서 어떤 벡터가 되는지 확인한 기록
+  next: skills
+skills:
+  label: Series 4
+  title: Agent Skills in the Wild
+  kind: Hands-on
+  desc: 공개된 에이전트 스킬 설명문을 모아, 쓰여 있는 문구가 검색과 선택에서 실제로 어떻게 작동하는지 확인한 기록
+  prev: steve1
